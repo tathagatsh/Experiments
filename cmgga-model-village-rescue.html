@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMGGA Model Village Rescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.4rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--radius-sm:.4rem;--radius-md:.8rem;--radius-lg:1rem;--radius-full:9999px;--font-display:'Instrument Serif', Georgia, serif;--font-body:'Inter', sans-serif;--color-bg:#f7f6f2;--color-surface:#fbfbf9;--color-surface-2:#f1eee8;--color-border:#d4d1ca;--color-text:#28251d;--color-muted:#66635d;--color-faint:#918f89;--color-primary:#01696f;--color-primary-2:#d9e8e6;--color-success:#437a22;--color-error:#9e3c46;--shadow-sm:0 1px 2px rgba(20,18,15,.06);--shadow-md:0 8px 24px rgba(20,18,15,.08)}
+    [data-theme="dark"]{--color-bg:#171614;--color-surface:#1d1c1a;--color-surface-2:#262422;--color-border:#3a3835;--color-text:#d5d3cf;--color-muted:#a29f99;--color-faint:#77756f;--color-primary:#4f98a3;--color-primary-2:#2b393b;--color-success:#7db45e;--color-error:#d27783;--shadow-sm:0 1px 2px rgba(0,0,0,.25);--shadow-md:0 12px 32px rgba(0,0,0,.32)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} html{-webkit-text-size-adjust:none;text-size-adjust:none;scroll-behavior:smooth} body{min-height:100dvh;line-height:1.6;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg)} button,input{font:inherit;color:inherit} button{cursor:pointer;border:none;background:none} :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)} .shell{max-width:880px;margin:0 auto;padding:var(--space-4)} .app{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden} .top{display:flex;justify-content:space-between;gap:var(--space-3);align-items:flex-start;padding:var(--space-5);border-bottom:1px solid var(--color-border)} .logo{display:flex;gap:var(--space-3);align-items:center} .mark{width:42px;height:42px;border-radius:14px;background:var(--color-primary-2);display:grid;place-items:center;color:var(--color-primary)} .title h1{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05} .title p{font-size:var(--text-sm);color:var(--color-muted);max-width:45ch} .theme-btn{width:44px;height:44px;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface-2);display:grid;place-items:center} .main{padding:var(--space-5)} .screen{display:none} .screen.active{display:block} .badge{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .8rem;border-radius:var(--radius-full);background:var(--color-primary-2);color:var(--color-primary);font-size:var(--text-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase} .hero h2,.result h2{font-family:var(--font-display);font-size:clamp(2rem,1.3rem + 3vw,3rem);line-height:1.02;margin:var(--space-4) 0 var(--space-4)} p{max-width:68ch;color:var(--color-muted)} .grid{display:grid;gap:var(--space-4)} .hero-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:var(--space-5) 0} .tile,.card,.action{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);box-shadow:var(--shadow-sm)} .tile strong{display:block;font-size:var(--text-lg);color:var(--color-primary)} .name-row,.btn-row{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-5)} input[type="text"]{flex:1 1 240px;padding:1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2)} .btn{min-height:44px;padding:.9rem 1.1rem;border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:700;border:1px solid transparent} .btn.primary{background:var(--color-primary);color:#fff} .btn.secondary{background:var(--color-surface-2);border-color:var(--color-border)} .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-bottom:var(--space-5)} .pill{padding:.65rem .8rem;border-radius:var(--radius-full);background:var(--color-surface-2);font-size:var(--text-sm);font-weight:600;text-align:center} .section-title{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.06em;color:var(--color-faint);margin-bottom:var(--space-3)} .village-card h3,.event-card h3{font-family:var(--font-display);font-size:1.6rem;margin-bottom:var(--space-2)} ul{padding-left:1.15rem;color:var(--color-muted)} li+li{margin-top:.35rem} .actions{grid-template-columns:1fr; margin-top:var(--space-4)} .action{display:flex;justify-content:space-between;gap:var(--space-4);align-items:flex-start} .action-text strong{display:block;color:var(--color-text)} .cost{font-size:var(--text-xs);font-weight:700;color:var(--color-primary)} .action button{flex:0 0 auto} .disabled{opacity:.45;pointer-events:none} .feedback{margin-top:var(--space-4);padding:var(--space-4);border-radius:var(--radius-md);display:none} .feedback.show{display:block} .feedback.good{background:color-mix(in srgb, var(--color-success) 12%, transparent);color:var(--color-success)} .feedback.bad{background:color-mix(in srgb, var(--color-error) 12%, transparent);color:var(--color-error)} .meter{height:12px;background:var(--color-surface-2);border-radius:999px;overflow:hidden;margin-top:var(--space-2)} .meter span{display:block;height:100%;background:var(--color-primary);width:0%} .results-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:var(--space-5) 0} .footer-note{margin-top:var(--space-5);font-size:var(--text-sm);color:var(--color-faint)} @media (max-width:640px){.top{flex-direction:column}.stats{grid-template-columns:1fr}.action{flex-direction:column}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="app">
+      <header class="top">
+        <div class="logo">
+          <div class="mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Village rescue mark"><path d="M4 18h16"/><path d="M7 18v-5l5-4 5 4v5"/><path d="M10 18v-3h4v3"/><path d="M5 11l7-6 7 6"/></svg>
+          </div>
+          <div class="title">
+            <h1>Model Village Rescue</h1>
+            <p>A simple mobile simulation for CMGGA Associates. Diagnose hidden risks, spend limited action tokens, and survive verification.</p>
+          </div>
+        </div>
+        <button class="theme-btn" data-theme-toggle aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </header>
+
+      <main class="main" id="mainContent">
+        <section class="screen active hero" id="introScreen">
+          <span class="badge">QR mobile game</span>
+          <h2>Save a village before second verification.</h2>
+          <p>You are a CMGGA Associate. Your village is already declared ODF Plus Model, but hidden field problems threaten to pull it down. You get limited action tokens. Choose wisely: optics help a little, functioning systems help a lot.</p>
+          <div class="grid hero-grid">
+            <div class="tile"><strong>5 minutes</strong><span>Ideal for individual or team play</span></div>
+            <div class="tile"><strong>10 tokens</strong><span>Scarcity forces prioritisation</span></div>
+            <div class="tile"><strong>Field logic</strong><span>Behaviour, verification, and unblocking</span></div>
+          </div>
+          <div class="name-row">
+            <input id="playerName" type="text" maxlength="36" placeholder="Enter your name or team name" aria-label="Name" />
+            <button class="btn primary" id="startBtn">Start rescue</button>
+          </div>
+          <p class="footer-note">Recommended classroom use: all participants scan the QR code, play individually, then compare final scores and discuss what they ignored first.</p>
+        </section>
+
+        <section class="screen" id="gameScreen">
+          <div class="stats">
+            <div class="pill">Player: <span id="showName">—</span></div>
+            <div class="pill">Tokens left: <span id="tokens">10</span></div>
+            <div class="pill">Readiness: <span id="readiness">20</span>/100</div>
+          </div>
+
+          <div class="card village-card">
+            <div class="section-title">Village brief</div>
+            <h3 id="villageName"></h3>
+            <p id="villageSummary"></p>
+            <ul id="visibleList"></ul>
+          </div>
+
+          <div class="card event-card" style="margin-top:1rem;">
+            <div class="section-title">Surprise event</div>
+            <h3 id="eventTitle">No surprise yet</h3>
+            <p id="eventText">Spend a few tokens first. A field shock will arrive after your second action.</p>
+          </div>
+
+          <div class="card" style="margin-top:1rem;">
+            <div class="section-title">Choose actions</div>
+            <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
+            <div class="grid actions" id="actionsWrap"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="btn-row">
+              <button class="btn secondary" id="finishBtn">Finish and review</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen result" id="resultScreen">
+          <span class="badge">District review</span>
+          <h2 id="resultTitle"></h2>
+          <p id="resultText"></p>
+          <div class="grid results-grid" id="resultGrid"></div>
+          <div class="card">
+            <div class="section-title">Debrief</div>
+            <p id="debriefText"></p>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="restartBtn">Play another village</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const villages = [
+      {
+        name:'Bhairavpur',
+        summary:'Declared ODF Plus Model six months ago. The village looks neat on the main road, but a second verification team is due soon.',
+        visible:['IEC wall painting is fading.','Some garbage appears near the pond edge.','Sarpanch says everything is already under control.'],
+        hidden:['Greywater drain still enters pond.','VWSC has not met in months.','Household segregation is inconsistent.'],
+        actions:[
+          {label:'Repaint IEC wall slogans', cost:2, type:'optics', effect:6, note:'Helpful, but mostly visible compliance.'},
+          {label:'Call and document a VWSC meeting', cost:3, type:'system', effect:16, note:'Creates institutional backing and records.'},
+          {label:'Fix greywater outflow near pond', cost:4, type:'critical', effect:24, note:'Removes a major verification risk.'},
+          {label:'Household segregation drive with women’s group', cost:3, type:'behavior', effect:18, note:'Strengthens the habit side of SWM.'},
+          {label:'Portal cleanup and photo upload', cost:2, type:'paper', effect:4, note:'Looks useful, but ground gaps remain.'},
+          {label:'Clean visible public garbage points', cost:2, type:'visible', effect:10, note:'Improves first impression, not long-term performance.'}
+        ],
+        event:{title:'Early rain exposes the weak point', text:'A heavy shower pushes untreated greywater into the pond. Citizen complaints increase.', penalty:-12, bonusType:'critical'}
+      },
+      {
+        name:'Nayagaon Kalan',
+        summary:'A community biogas plant exists, but the district team is unsure whether it is truly functional.',
+        visible:['Plant building looks fine from outside.','The village won praise at a recent review.','A collector says feedstock timing is irregular.'],
+        hidden:['Operator is absent.','Electricity bills and logbook are missing.','Dung collection has become patchy.'],
+        actions:[
+          {label:'Paint and tidy the plant exterior', cost:2, type:'optics', effect:5, note:'Improves appearance but not functionality.'},
+          {label:'Check last 3 months logbook and bills', cost:3, type:'critical', effect:22, note:'The sharpest test of actual plant functioning.'},
+          {label:'Resolve operator payment issue', cost:4, type:'system', effect:20, note:'Restarts the human link in the system.'},
+          {label:'Organise dung collection route', cost:3, type:'behavior', effect:16, note:'Feedstock reliability matters.'},
+          {label:'Prepare PPT for district meeting', cost:2, type:'paper', effect:3, note:'Useful upwardly, but weak at village level.'},
+          {label:'Record households using plant output', cost:3, type:'system', effect:14, note:'Shows coverage and usage credibility.'}
+        ],
+        event:{title:'Verification team asks for records', text:'Inspectors want recent electricity bills, capacity use evidence, and forward linkages.', penalty:-14, bonusType:'critical'}
+      },
+      {
+        name:'Sundarpur',
+        summary:'Dry waste collection exists, but the vehicle has been idle and the panchayat says the issue is minor.',
+        visible:['Segregation shed is locked at noon.','Plastic packets are visible on side lanes.','Village claims regular pickup happens.'],
+        hidden:['No driver allowance approved.','Women have stopped paying user charges.','Dry waste reaches the shed irregularly.'],
+        actions:[
+          {label:'Unlock shed and arrange photo visit', cost:2, type:'optics', effect:7, note:'Helpful for optics, but shallow.'},
+          {label:'Get driver allowance approved', cost:4, type:'critical', effect:24, note:'Classic unblocking move with high payoff.'},
+          {label:'Restart user-charge discussion with SHG support', cost:3, type:'behavior', effect:18, note:'Revenue discipline matters for survival.'},
+          {label:'Inspect route and pickup calendar', cost:3, type:'system', effect:15, note:'Clarifies whether the service is real.'},
+          {label:'Make a slide deck on achievements', cost:2, type:'paper', effect:4, note:'May please meetings, not households.'},
+          {label:'One-day lane cleanup drive', cost:2, type:'visible', effect:9, note:'Good image boost, limited sustainability.'}
+        ],
+        event:{title:'Collector review in 48 hours', text:'You must explain why collection stopped despite infrastructure being present.', penalty:-13, bonusType:'critical'}
+      }
+    ];
+
+    let player = '', currentVillage = null, tokens = 10, readiness = 20, actionsTaken = 0, shockApplied = false, chosen = [];
+    const introScreen = document.getElementById('introScreen');
+    const gameScreen = document.getElementById('gameScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const showName = document.getElementById('showName');
+    const tokensEl = document.getElementById('tokens');
+    const readinessEl = document.getElementById('readiness');
+    const villageNameEl = document.getElementById('villageName');
+    const villageSummaryEl = document.getElementById('villageSummary');
+    const visibleListEl = document.getElementById('visibleList');
+    const actionsWrap = document.getElementById('actionsWrap');
+    const feedback = document.getElementById('feedback');
+    const eventTitle = document.getElementById('eventTitle');
+    const eventText = document.getElementById('eventText');
+    const meterBar = document.getElementById('meterBar');
+
+    function switchScreen(screen){ [introScreen, gameScreen, resultScreen].forEach(s => s.classList.remove('active')); screen.classList.add('active'); }
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+    function chooseVillage(){ return villages[Math.floor(Math.random()*villages.length)]; }
+
+    function renderVillage(){
+      villageNameEl.textContent = currentVillage.name;
+      villageSummaryEl.textContent = currentVillage.summary;
+      visibleListEl.innerHTML = currentVillage.visible.map(v => `<li>${v}</li>`).join('');
+      actionsWrap.innerHTML = '';
+      currentVillage.actions.forEach((action, idx) => {
+        const disabled = chosen.includes(idx) || tokens < action.cost;
+        const el = document.createElement('div');
+        el.className = 'action' + (disabled ? ' disabled' : '');
+        el.innerHTML = `
+          <div class="action-text">
+            <strong>${action.label}</strong>
+            <div class="cost">Cost: ${action.cost} tokens</div>
+            <div>${action.note}</div>
+          </div>
+          <button class="btn secondary" ${disabled ? 'disabled' : ''} data-idx="${idx}">Choose</button>
+        `;
+        actionsWrap.appendChild(el);
+      });
+      document.querySelectorAll('[data-idx]').forEach(btn => btn.addEventListener('click', (e) => applyAction(Number(e.target.dataset.idx))));
+      tokensEl.textContent = tokens;
+      readinessEl.textContent = readiness;
+      meterBar.style.width = readiness + '%';
+    }
+
+    function showFeedback(type, text){
+      feedback.className = 'feedback show ' + type;
+      feedback.textContent = text;
+    }
+
+    function applyShockIfNeeded(){
+      if(actionsTaken >= 2 && !shockApplied){
+        shockApplied = true;
+        readiness = clamp(readiness + currentVillage.event.penalty, 0, 100);
+        eventTitle.textContent = currentVillage.event.title;
+        eventText.textContent = currentVillage.event.text;
+        showFeedback('bad', 'Field shock: ' + currentVillage.event.text + ' Your village loses readiness because hidden weaknesses are now visible.');
+      }
+    }
+
+    function applyAction(idx){
+      const action = currentVillage.actions[idx];
+      if(tokens < action.cost || chosen.includes(idx)) return;
+      chosen.push(idx);
+      tokens -= action.cost;
+      readiness += action.effect;
+      actionsTaken += 1;
+      if(shockApplied && action.type === currentVillage.event.bonusType){ readiness += 6; }
+      readiness = clamp(readiness, 0, 100);
+      showFeedback(action.type === 'critical' || action.type === 'system' || action.type === 'behavior' ? 'good' : 'bad', action.note);
+      applyShockIfNeeded();
+      renderVillage();
+    }
+
+    function finishGame(){
+      switchScreen(resultScreen);
+      const resultTitle = document.getElementById('resultTitle');
+      const resultText = document.getElementById('resultText');
+      const resultGrid = document.getElementById('resultGrid');
+      const debriefText = document.getElementById('debriefText');
+      let verdict = 'Verification risk remains high.';
+      let debrief = 'You likely over-weighted visible cleanup or paper reporting. The note stresses that sustained systems, records, behaviour, and unblocking matter more than declarations.';
+      if(readiness >= 80){ verdict = 'Your village is likely to survive second verification.'; debrief = 'You prioritised functioning systems over optics. That reflects the note’s emphasis on behaviour, records, local institutions, and problem-solving in the field.'; }
+      else if(readiness >= 60){ verdict = 'Your village may pass, but weak points remain.'; debrief = 'You caught some real issues, but perhaps left one behavioural or administrative bottleneck unresolved.'; }
+      resultTitle.textContent = `${player}, final readiness: ${readiness}/100`;
+      resultText.textContent = verdict;
+      resultGrid.innerHTML = `
+        <div class="tile"><strong>${tokens}</strong><span>Tokens left</span></div>
+        <div class="tile"><strong>${actionsTaken}</strong><span>Actions taken</span></div>
+        <div class="tile"><strong>${currentVillage.name}</strong><span>Village handled</span></div>
+      `;
+      debriefText.textContent = debrief;
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      player = document.getElementById('playerName').value.trim() || 'Associate';
+      showName.textContent = player;
+      currentVillage = chooseVillage();
+      tokens = 10; readiness = 20; actionsTaken = 0; shockApplied = false; chosen = [];
+      feedback.className = 'feedback'; feedback.textContent = '';
+      eventTitle.textContent = 'No surprise yet';
+      eventText.textContent = 'Spend a few tokens first. A field shock will arrive after your second action.';
+      switchScreen(gameScreen);
+      renderVillage();
+    });
+
+    document.getElementById('finishBtn').addEventListener('click', finishGame);
+    document.getElementById('restartBtn').addEventListener('click', () => switchScreen(introScreen));
+
+    (function(){
+      const t = document.querySelector('[data-theme-toggle]');
+      const r = document.documentElement;
+      let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+      r.setAttribute('data-theme', d);
+      t.addEventListener('click', () => {
+        d = d === 'dark' ? 'light' : 'dark';
+        r.setAttribute('data-theme', d);
+      });
+    })();
+  </script>
+</body>
+</html>
